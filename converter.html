@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Image Format Converter - PNG to JPG, WebP to JPG Online</title>
+<meta name="description" content="Convert PNG to JPG, WebP to JPG, or JPG to WebP online for free. Fast, secure, browser-based image format converter with zero server upload.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f4f7f9;color:#333;line-height:1.6}
+header{background:#2563eb;color:#fff;padding:18px 15px;text-align:center}
+header h1{font-size:1.4rem;margin-bottom:4px}
+.nav{background:#1e40af;padding:8px;text-align:center;font-size:.85rem}
+.nav a{color:#fff;text-decoration:none;margin:0 6px}
+.container{max-width:780px;margin:20px auto;padding:0 15px}
+.tool-box{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.06);text-align:center}
+.upload-area{display:block;width:100%;border:2px dashed #2563eb;border-radius:10px;padding:30px 15px;background:#eff6ff;cursor:pointer}
+.upload-area p{font-size:1.1rem;font-weight:700;color:#1e40af;margin-bottom:5px}
+input[type=file]{display:none}
+.controls{display:none;margin-top:18px;background:#f8fafc;padding:15px;border-radius:10px;border:1px solid #e2e8f0}
+select{padding:10px;border-radius:6px;border:1px solid #cbd5e1;font-size:1rem;width:100%;margin:10px 0}
+.preview-img{max-width:100%;max-height:240px;border-radius:8px;margin:10px 0}
+.btn{display:block;width:100%;background:#16a34a;color:#fff;padding:12px;font-weight:600;border-radius:8px;text-decoration:none;margin-top:8px}
+.seo{background:#fff;margin-top:20px;padding:20px;border-radius:12px}
+.seo h2{font-size:1.15rem;color:#1e293b;margin:14px 0 6px}
+.seo p{font-size:.92rem;color:#475569;margin-bottom:10px}
+footer{text-align:center;padding:20px;font-size:.85rem;color:#64748b}
+footer a{color:#2563eb;text-decoration:none;margin:0 6px}
+</style>
+</head>
+<body>
+<header>
+<h1>Image Format Converter</h1>
+<p>Convert PNG, JPG & WebP Images Instantly in Your Browser</p>
+</header>
+<div class="nav"><a href="/">Home</a> | <a href="/20kb.html">20KB</a> | <a href="/50kb.html">50KB</a> | <a href="/100kb.html">100KB</a> | <a href="/converter.html">Converter</a></div>
+<div class="container">
+<div class="tool-box">
+<label class="upload-area" for="fi">
+<p>Tap to Upload Image to Convert</p>
+<span>Supports JPG, PNG, WebP, GIF, BMP • 100% Private</span>
+<input type="file" id="fi" accept="image/*">
+</label>
+<div class="controls" id="ct">
+<label><strong>Select Target Format:</strong></label>
+<select id="fmt" onchange="conv()">
+<option value="image/jpeg">JPG / JPEG (Best for Forms & Photos)</option>
+<option value="image/png">PNG (Lossless Quality)</option>
+<option value="image/webp">WebP (Smallest Size for Websites)</option>
+</select>
+<img id="pv" class="preview-img" alt="Converted Preview">
+<p id="sz" style="font-weight:600;color:#16a34a;margin-bottom:8px"></p>
+<a id="dl" class="btn" download="converted.jpg">Download Converted Image</a>
+</div>
+</div>
+<div class="seo">
+<h2>Why Convert PNG or WebP to JPG?</h2>
+<p>Most government exam portals (SSC, UPSC, HSSC, Banking) and job application forms only accept <strong>JPG or JPEG</strong> files. If you downloaded an image in WebP format or took a screenshot in PNG format, this free tool converts it into a standard JPG file within seconds.</p>
+<h2>Frequently Asked Questions (FAQs)</h2>
+<p><strong>Is it safe to convert personal documents here?</strong><br>Yes. All conversions happen directly inside your phone or computer browser. No files are ever sent to any server.</p>
+<p><strong>Does converting reduce image clarity?</strong><br>No, we use high-quality rendering (92% quality for JPG/WebP and lossless encoding for PNG) so text and faces remain crystal clear.</p>
+</div>
+</div>
+<footer>
+<a href="/">Home</a> • <a href="/about.html">About Us</a> • <a href="/privacy.html">Privacy Policy</a> • <a href="/contact.html">Contact Us</a>
+</footer>
+<script>
+const fi=document.getElementById('fi'),ct=document.getElementById('ct'),fmt=document.getElementById('fmt'),pv=document.getElementById('pv'),sz=document.getElementById('sz'),db=document.getElementById('dl');
+let img=new Image();
+fi.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{img.src=ev.target.result;img.onload=()=>{ct.style.display='block';conv()}};r.readAsDataURL(f)};
+function conv(){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');if(fmt.value==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0);const ext=fmt.value.split('/')[1]==='jpeg'?'jpg':fmt.value.split('/')[1];c.toBlob(b=>{const u=URL.createObjectURL(b);pv.src=u;db.href=u;db.download='reduceimage-'+Date.now()+'.'+ext;sz.textContent='New File Size: '+(b.size/1024).toFixed(1)+' KB'},fmt.value,0.92)}
+</script>
+</body>
+</html>
