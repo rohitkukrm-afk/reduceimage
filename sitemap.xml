@@ -9,6 +9,14 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://reduceimage.online/50kb.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://reduceimage.online/100kb.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://reduceimage.online/about.html</loc>
     <priority>0.5</priority>
   </url>
