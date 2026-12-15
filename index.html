@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reduce Image Size Online - Free Photo Compressor (KB & MB)</title>
+    <meta name="description" content="Compress and reduce image size online in KB and MB for free. Optimize JPEG, PNG, and WebP images directly in your browser with zero quality loss.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #f4f7f9; color: #333; line-height: 1.6; }
+        header { background: #2563eb; color: #fff; padding: 18px 20px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        header h1 { font-size: 1.6rem; margin-bottom: 4px; }
+        header p { font-size: 0.9rem; opacity: 0.9; }
+        .container { max-width: 800px; margin: 25px auto; padding: 0 15px; }
+        .tool-box { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); text-align: center; }
+        .upload-area { border: 2px dashed #2563eb; border-radius: 10px; padding: 35px 20px; background: #eff6ff; cursor: pointer; transition: 0.2s; }
+        .upload-area:hover { background: #dbeafe; }
+        .upload-area p { font-size: 1.1rem; font-weight: 600; color: #1e40af; }
+        .upload-area span { font-size: 0.85rem; color: #64748b; }
+        input[type="file"] { display: none; }
+        .controls { margin-top: 20px; display: none; text-align: left; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .slider-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 600; }
+        input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; }
+        .stats { display: flex; justify-content: space-around; margin: 20px 0; padding: 15px; background: #f1f5f9; border-radius: 8px; }
+        .stat-item strong { display: block; font-size: 1.2rem; color: #0f172a; }
+        .stat-item span { font-size: 0.85rem; color: #64748b; }
+        .saved-badge { color: #16a34a !important; }
+        .preview-img { max-width: 100%; max-height: 280px; border-radius: 8px; margin: 15px 0; border: 1px solid #cbd5e1; }
+        .btn { display: inline-block; background: #16a34a; color: #fff; padding: 12px 28px; font-size: 1rem; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; margin-top: 10px; }
+        .btn:hover { background: #15803d; }
+        .seo-content { background: #fff; margin-top: 25px; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+        .seo-content h2 { color: #1e293b; font-size: 1.3rem; margin: 18px 0 8px; }
+        .seo-content h2:first-child { margin-top: 0; }
+        .seo-content p, .seo-content li { color: #475569; font-size: 0.95rem; margin-bottom: 10px; }
+        .seo-content ul { padding-left: 20px; }
+        footer { text-align: center; padding: 20px; color: #64748b; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ReduceImage.online</h1>
+    <p>Compress JPEG, PNG & WebP Images Online — Fast, Free & Secure</p>
+</header>
+
+<div class="container">
+    <div class="tool-box">
+        <label class="upload-area" for="fileInput">
+            <p>Tap to Select or Upload Image</p>
+            <span>Supports JPG, PNG, WebP (100% Browser-Based Privacy)</span>
+            <input type="file" id="fileInput" accept="image/jpeg, image/png, image/webp">
+        </label>
+
+        <div class="controls" id="controls">
+            <div class="slider-row">
+                <label for="qualityRange">Compression Quality:</label>
+                <span id="qualityVal">80%</span>
+            </div>
+            <input type="range" id="qualityRange" min="10" max="95" value="80">
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span>Original Size</span>
+                    <strong id="origSize">0 KB</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Compressed Size</span>
+                    <strong id="newSize">0 KB</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Saved</span>
+                    <strong id="savedPercent" class="saved-badge">0%</strong>
+                </div>
+            </div>
+
+            <div style="text-align:center;">
+                <img id="preview" class="preview-img" alt="Compressed Preview">
+                <br>
+                <a id="downloadBtn" class="btn" download="compressed-image.jpg">Download Compressed Image</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="seo-content">
+        <h2>How to Reduce Image Size Online?</h2>
+        <ul>
+            <li><strong>Step 1:</strong> Tap on the upload box above and choose your JPEG, PNG, or WebP photo from your phone or computer.</li>
+            <li><strong>Step 2:</strong> Use the quality slider to adjust the file size in KB or MB while checking the live preview.</li>
+            <li><strong>Step 3:</strong> Tap the "Download Compressed Image" button to save the optimized photo instantly.</li>
+        </ul>
+
+        <h2>100% Privacy & Security</h2>
+        <p>Unlike other websites, <strong>ReduceImage.online</strong> processes all your photos directly inside your web browser. Your images are never uploaded to any external server, ensuring complete privacy for your personal documents and photos.</p>
+
+        <h2>Best Uses for Image Compression</h2>
+        <p>Reducing image file size helps websites load faster, saves mobile storage, and makes it easy to upload photos and signatures to online exam forms, job portals, and email attachments.</p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 ReduceImage.online | Free Online Image Compressor
+</footer>
+
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const controls = document.getElementById('controls');
+    const qualityRange = document.getElementById('qualityRange');
+    const qualityVal = document.getElementById('qualityVal');
+    const origSizeEl = document.getElementById('origSize');
+    const newSizeEl = document.getElementById('newSize');
+    const savedPercentEl = document.getElementById('savedPercent');
+    const preview = document.getElementById('preview');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let originalFile = null;
+    let originalImage = new Image();
+
+    function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        else return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    fileInput.addEventListener('change', function(e) {
+        if (e.target.files && e.target.files[0]) {
+            originalFile = e.target.files[0];
+            origSizeEl.textContent = formatBytes(originalFile.size);
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                originalImage.src = event.target.result;
+                originalImage.onload = function() {
+                    controls.style.display = 'block';
+                    compressImage();
+                };
+            };
+            reader.readAsDataURL(originalFile);
+        }
+    });
+
+    qualityRange.addEventListener('input', function() {
+        qualityVal.textContent = this.value + '%';
+        compressImage();
+    });
+
+    function compressImage() {
+        if (!originalFile) return;
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = originalImage.width;
+        canvas.height = originalImage.height;
+        ctx.drawImage(originalImage, 0, 0);
+
+        const quality = parseInt(qualityRange.value) / 100;
+        const outputType = originalFile.type === 'image/png' ? 'image/jpeg' : originalFile.type;
+
+        canvas.toBlob(function(blob) {
+            const url = URL.createObjectURL(blob);
+            preview.src = url;
+            downloadBtn.href = url;
+            const ext = outputType.split('/')[1];
+            downloadBtn.download = 'reduceimage-' + Date.now() + '.' + ext;
+
+            newSizeEl.textContent = formatBytes(blob.size);
+            const saved = (((originalFile.size - blob.size) / originalFile.size) * 100).toFixed(0);
+            savedPercentEl.textContent = (saved > 0 ? saved : 0) + '%';
+        }, outputType, quality);
+    }
+</script>
+
+</body>
+</html>
