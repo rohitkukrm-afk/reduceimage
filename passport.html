@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passport Size Photo & Signature Resizer Online (3.5cm x 4.5cm)</title>
+<meta name="description" content="Resize passport photo to 3.5cm x 4.5cm (413x531 px) and signature to 4cm x 2cm online for SSC, HSSC, UPSC, and Banking exam forms.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f4f7f9;color:#333;line-height:1.6}
+header{background:#2563eb;color:#fff;padding:18px 15px;text-align:center}
+header h1{font-size:1.35rem;margin-bottom:4px}
+.nav{background:#1e40af;padding:8px;text-align:center;font-size:.82rem}
+.nav a{color:#fff;text-decoration:none;margin:0 5px}
+.container{max-width:780px;margin:20px auto;padding:0 15px}
+.tool-box{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.06);text-align:center}
+.upload-area{display:block;width:100%;border:2px dashed #2563eb;border-radius:10px;padding:28px 15px;background:#eff6ff;cursor:pointer}
+.upload-area p{font-size:1.05rem;font-weight:700;color:#1e40af;margin-bottom:4px}
+input[type=file]{display:none}
+.controls{display:none;margin-top:18px;background:#f8fafc;padding:15px;border-radius:10px;border:1px solid #e2e8f0}
+select{padding:10px;border-radius:6px;border:1px solid #cbd5e1;font-size:.95rem;width:100%;margin:8px 0 12px}
+.preview-img{max-width:100%;max-height:240px;border-radius:6px;margin:10px 0;border:1px solid #cbd5e1}
+.btn{display:block;width:100%;background:#16a34a;color:#fff;padding:12px;font-weight:600;border-radius:8px;text-decoration:none;margin-top:8px}
+.seo{background:#fff;margin-top:20px;padding:20px;border-radius:12px}
+.seo h2{font-size:1.15rem;color:#1e293b;margin:14px 0 6px}
+.seo p,.seo li{font-size:.92rem;color:#475569;margin-bottom:8px}
+.seo ul{padding-left:18px}
+footer{text-align:center;padding:20px;font-size:.85rem;color:#64748b}
+footer a{color:#2563eb;text-decoration:none;margin:0 5px}
+</style>
+</head>
+<body>
+<header>
+<h1>Passport Photo & Signature Resizer</h1>
+<p>Resize Photo (3.5cm × 4.5cm) & Signature (4cm × 2cm) Under 50KB/20KB</p>
+</header>
+<div class="nav"><a href="/">Home</a> | <a href="/20kb.html">20KB</a> | <a href="/50kb.html">50KB</a> | <a href="/100kb.html">100KB</a> | <a href="/converter.html">Converter</a> | <a href="/passport.html">Passport</a></div>
+<div class="container">
+<div class="tool-box">
+<label class="upload-area" for="fi">
+<p>Tap to Upload Photo or Signature</p>
+<span>Auto-Resize Dimensions & KB Size • 100% Private</span>
+<input type="file" id="fi" accept="image/*">
+</label>
+<div class="controls" id="ct">
+<label><strong>Select Exam Preset Size:</strong></label>
+<select id="szOpt" onchange="make()">
+<option value="413,531,45">Passport Photo (3.5cm × 4.5cm • Under 50KB)</option>
+<option value="200,230,45">SSC / HSSC Photo (200 × 230 px • Under 50KB)</option>
+<option value="472,236,18">Signature (4.0cm × 2.0cm • Under 20KB)</option>
+<option value="140,60,18">SSC / Banking Signature (140 × 60 px • Under 20KB)</option>
+</select>
+<img id="pv" class="preview-img" alt="Resized Preview">
+<p id="info" style="font-weight:600;color:#16a34a;margin-bottom:8px"></p>
+<a id="dl" class="btn" download="passport-photo.jpg">Download Exam-Ready Image</a>
+</div>
+</div>
+<div class="seo">
+<h2>Standard Photo & Signature Dimensions for Govt Exams</h2>
+<ul>
+<li><strong>3.5 cm × 4.5 cm (413 × 531 pixels at 300 DPI):</strong> Standard passport-size photograph required by UPSC, HSSC, State PSC, and University admission forms.</li>
+<li><strong>4.0 cm × 2.0 cm (472 × 236 pixels):</strong> Standard scanned signature size on white paper with black or blue ink.</li>
+<li><strong>SSC & Banking Specific (200×230 px & 140×60 px):</strong> Pre-configured pixel dimensions with automatic KB compression so your upload never fails.</li>
+</ul>
+<h2>Frequently Asked Questions (FAQs)</h2>
+<p><strong>1. Does this tool automatically keep the file under 20KB or 50KB?</strong><br>Yes. Along with resizing width and height in pixels, our tool automatically adjusts compression so passport photos stay under 50KB and signatures stay under 20KB.</p>
+<p><strong>2. Is my personal photo safe?</strong><br>100% safe. Everything runs offline inside your browser without uploading your photo to any server.</p>
+</div>
+</div>
+<footer>
+<a href="/">Home</a> • <a href="/about.html">About Us</a> • <a href="/privacy.html">Privacy Policy</a> • <a href="/contact.html">Contact Us</a>
+</footer>
+<script>
+const fi=document.getElementById('fi'),ct=document.getElementById('ct'),opt=document.getElementById('szOpt'),pv=document.getElementById('pv'),inf=document.getElementById('info'),db=document.getElementById('dl');
+let img=new Image();
+fi.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{img.src=ev.target.result;img.onload=()=>{ct.style.display='block';make()}};r.readAsDataURL(f)};
+async function make(){const [w,h,maxKB]=opt.value.split(',').map(Number);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);let q=0.92,best=null;for(let i=0;i<10;i++){best=await new Promise(ok=>c.toBlob(b=>ok(b),'image/jpeg',q));if(best.size<=maxKB*1024)break;q-=0.1}const u=URL.createObjectURL(best);pv.src=u;db.href=u;db.download='reduceimage-'+w+'x'+h+'.jpg';inf.textContent='Size: '+w+'×'+h+' px | '+(best.size/1024).toFixed(1)+' KB'}
+</script>
+</body>
+</html>
